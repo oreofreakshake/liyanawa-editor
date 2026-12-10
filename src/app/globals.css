@@ -1,0 +1,439 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@source "../../packages/editor/src";
+
+@custom-variant dark (&:is(.dark *));
+
+@font-face {
+  font-family: "AK Rasmee";
+  src: url("/fonts/thaana/ak-rasmee/ak-rasmee-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 115%;
+  unicode-range: U+0780-07BF, U+060C, U+061B, U+061F;
+}
+
+@font-face {
+  font-family: "MV Faseyha";
+  src: url("/fonts/thaana/mv-faseyha/faseyha-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0780-07BF, U+060C, U+061B, U+061F;
+}
+
+@font-face {
+  font-family: "MV Faseyha";
+  src: url("/fonts/thaana/mv-faseyha/faseyha-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0780-07BF, U+060C, U+061B, U+061F;
+}
+
+@font-face {
+  font-family: "MV Kelaa";
+  src: url("/fonts/thaana/mv-kelaa/kelaa-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0780-07BF, U+060C, U+061B, U+061F;
+}
+
+@font-face {
+  font-family: "MV Kelaa";
+  src: url("/fonts/thaana/mv-kelaa/kelaa-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0780-07BF, U+060C, U+061B, U+061F;
+}
+
+@font-face {
+  font-family: "MV Typewriter";
+  src: url("/fonts/thaana/mv-typewriter/typewriter-regular.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0780-07BF, U+060C, U+061B, U+061F;
+}
+
+@font-face {
+  font-family: "MV Typewriter";
+  src: url("/fonts/thaana/mv-typewriter/typewriter-semibold.woff2")
+    format("woff2");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0780-07BF, U+060C, U+061B, U+061F;
+}
+
+@font-face {
+  font-family: "MV Typewriter";
+  src: url("/fonts/thaana/mv-typewriter/typewriter-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0780-07BF, U+060C, U+061B, U+061F;
+}
+
+@font-face {
+  font-family: "MV A Waheed";
+  src: url("/fonts/thaana/mv-a-waheed/a-waheed-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0780-07BF, U+060C, U+061B, U+061F;
+}
+
+:root {
+  color-scheme: light;
+  --font-rasmee: "AK Rasmee";
+  --canvas: #fdfcfc;
+  --canvas-soft: #fdfcfc;
+  --background: #fdfcfc;
+  --panel: #f5f3f1;
+  --panel-strong: #ebe8e4;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #000000;
+  --primary-active: #292524;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f3f1;
+  --secondary-foreground: #000000;
+  --muted: #f5f3f1;
+  --muted-foreground: #777169;
+  --body: #44403b;
+  --accent: #f5f3f1;
+  --accent-foreground: #000000;
+  --destructive: #dc2626;
+  --border: #e7e5e4;
+  --border-strong: #d6d3d1;
+  --input: #e7e5e4;
+  --ring: #000000;
+  --radius: 1rem;
+  --orb-mint: #a7e5d3;
+  --orb-peach: #f4c5a8;
+  --orb-lavender: #c8b8e0;
+  --orb-sky: #a8c8e8;
+  --orb-rose: #e8b8c4;
+  --elevation: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+@theme inline {
+  --font-sans:
+    var(--font-dm-sans), var(--font-rasmee), var(--font-arabic), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-thaana:
+    var(--font-rasmee), var(--font-dm-sans), var(--font-arabic), ui-sans-serif,
+    system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-active: var(--primary-active);
+  --color-body: var(--body);
+  --color-border-strong: var(--border-strong);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-canvas: var(--canvas);
+  --color-canvas-soft: var(--canvas-soft);
+  --color-panel: var(--panel);
+  --color-panel-strong: var(--panel-strong);
+  --color-orb-mint: var(--orb-mint);
+  --color-orb-peach: var(--orb-peach);
+  --color-orb-lavender: var(--orb-lavender);
+  --color-orb-sky: var(--orb-sky);
+  --color-orb-rose: var(--orb-rose);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --shadow-soft: var(--elevation);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    font-size: 100%;
+    letter-spacing: 0.01em;
+  }
+
+  body {
+    @apply bg-canvas text-foreground antialiased;
+  }
+
+  [lang="dv"] {
+    font-family: var(--font-thaana);
+    font-synthesis: none;
+    letter-spacing: 0;
+  }
+
+  [lang="ar"] {
+    letter-spacing: 0;
+  }
+
+  [lang="en"] {
+    font-family: var(--font-sans);
+    letter-spacing: 0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 25%, transparent);
+  }
+}
+
+@layer components {
+  .docs h1 {
+    @apply text-[2rem] leading-[1.15] font-light tracking-[-0.02em] sm:text-[2.5rem];
+  }
+  .docs .lead {
+    @apply mt-3 text-[17px] leading-[1.55] text-body sm:mt-4 sm:text-[19px];
+  }
+  .docs h2 {
+    @apply mt-10 scroll-mt-32 text-[1.375rem] leading-[1.3] font-light tracking-[-0.01em] sm:mt-14 sm:text-[1.5rem] md:scroll-mt-24;
+  }
+  .docs p,
+  .docs li {
+    @apply text-[16px] leading-[1.7] sm:text-[16.5px];
+  }
+  .docs h2 + p,
+  .docs p + p,
+  .docs p + ol,
+  .docs p + ul,
+  .docs h2 + ol,
+  .docs h2 + ul {
+    @apply mt-3;
+  }
+  .docs ul + p,
+  .docs ol + p {
+    @apply mt-4;
+  }
+  .docs ol {
+    @apply list-decimal space-y-2 ps-5 marker:text-muted-foreground;
+  }
+  .docs ul {
+    @apply list-disc space-y-2 ps-5 marker:text-muted-foreground;
+  }
+  .docs a:not([class]) {
+    @apply underline decoration-border-strong underline-offset-4 hover:decoration-foreground;
+  }
+  .docs code {
+    @apply rounded-[6px] bg-panel px-1.5 py-0.5 text-[14px];
+  }
+  .docs .example {
+    @apply mt-4 rounded-2xl bg-panel px-5 py-4 text-[18px] leading-[1.8] sm:px-6 sm:py-5 sm:text-[20px];
+  }
+  .docs .example + p {
+    @apply mt-4;
+  }
+  .docs .hint,
+  .docs .example + .hint {
+    @apply mt-2.5 text-[14px] text-muted-foreground;
+  }
+  .docs .keyboard {
+    @apply mt-5 rounded-[20px] bg-panel p-3 sm:p-5;
+  }
+  .docs .note {
+    @apply mt-10 text-[14px] text-muted-foreground;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 20mm;
+}
+
+@media print {
+  body {
+    background: white;
+  }
+}
+
+.run-mark,
+.protected,
+.show-runs bdi {
+  background-color: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--border);
+  border-radius: 6px;
+  padding: 0.05em 0.3em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+@keyframes protect {
+  from {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px transparent;
+  }
+}
+
+.protected {
+  animation: protect 600ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .protected {
+    animation: none;
+  }
+}
+
+.spelling-error {
+  text-decoration: underline wavy var(--destructive);
+  text-decoration-skip-ink: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+}
+
+@media print {
+  .spelling-error {
+    text-decoration: none;
+  }
+}
+
+.ProseMirror {
+  display: flex;
+  flex-direction: column;
+}
+
+.ProseMirror > * {
+  flex: none;
+}
+
+.ProseMirror [data-page-header],
+.ProseMirror [data-page-footer] {
+  position: relative;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--body);
+  border-color: var(--border-strong);
+  border-style: dashed;
+}
+
+.ProseMirror [data-page-header] {
+  margin-bottom: 2rem;
+  padding-bottom: 0.75rem;
+  border-bottom-width: 1px;
+}
+
+.ProseMirror [data-page-footer] {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top-width: 1px;
+}
+
+.ProseMirror > :has(+ [data-page-footer]):not([data-page-gap]) {
+  margin-bottom: 2rem;
+}
+
+.ProseMirror [data-page-header]::before,
+.ProseMirror [data-page-footer]::before {
+  position: absolute;
+  inset-inline-start: 0;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--muted-foreground);
+  letter-spacing: 0.02em;
+}
+
+.ProseMirror [data-page-header]::before {
+  content: "Header";
+  top: -1.25rem;
+}
+
+.ProseMirror [data-page-footer]::after {
+  content: "Footer";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -1.25rem;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--muted-foreground);
+}
+
+.ProseMirror [data-page-break] {
+  position: relative;
+  height: 1.5rem;
+  margin-block: var(--page-y);
+  margin-inline: calc(-1 * var(--page-x) - 1px);
+  background: var(--canvas);
+  border-block: 1px solid var(--border);
+}
+
+.ProseMirror [data-page-break].ProseMirror-selectednode {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.ProseMirror [data-page-break] + * {
+  margin-top: 0;
+}
+
+@media print {
+  [data-page-break] {
+    break-after: page;
+  }
+}
+
+.ProseMirror [data-page-gap] {
+  user-select: none;
+}
+
+.ProseMirror [data-page-gap] > [data-align="end"] {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.ProseMirror [data-page-repeat] {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.ProseMirror [data-page-repeat]::before,
+.ProseMirror [data-page-repeat]::after {
+  content: none;
+}
+
+@media screen and (min-width: 768px) {
+  .ProseMirror [data-page-break] {
+    height: 1px;
+    margin: 0;
+    background: none;
+    border: 0;
+  }
+
+  .ProseMirror [data-page-gap] + * {
+    margin-top: 0;
+  }
+}
+
+@media print {
+  [data-page-gap] {
+    display: none;
+  }
+}

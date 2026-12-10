@@ -1,0 +1,215 @@
+{
+  "version": 2,
+  "id": "official-letter",
+  "title": {
+    "dv": "ރަސްމީ ސިޓީ",
+    "en": "Official letter"
+  },
+  "license": "MIT",
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "paragraph",
+        "attrs": {
+          "textAlign": "center",
+          "indent": 0,
+          "dir": "rtl",
+          "dirLocked": false
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "بسم الله الرحمن الرحيم"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "attrs": {
+          "textAlign": "end",
+          "indent": 0,
+          "dir": "rtl",
+          "dirLocked": false
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "[ގޭގެ ނަން]"
+          },
+          {
+            "type": "hardBreak"
+          },
+          {
+            "type": "text",
+            "text": "[ރަށް]"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "attrs": {
+          "textAlign": null,
+          "indent": 0,
+          "dir": "rtl",
+          "dirLocked": false
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "[އިދާރާގެ ނަން]ގެ [މަޤާމު] [ނަން]އަށް،"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "attrs": {
+          "textAlign": null,
+          "indent": 0,
+          "dir": "rtl",
+          "dirLocked": false
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "ވެދުން ސަލާމަށް ފަހު ދަންނަވަމެވެ."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "attrs": {
+          "textAlign": "justify",
+          "indent": 0,
+          "dir": "rtl",
+          "dirLocked": false
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "[ސިޓީގެ ތަފްޞީލު]"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "attrs": {
+          "textAlign": "justify",
+          "indent": 0,
+          "dir": "rtl",
+          "dirLocked": false
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "[ސިޓީގެ ތަފްޞީލު]"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "attrs": {
+          "textAlign": null,
+          "indent": 0,
+          "dir": "rtl",
+          "dirLocked": false
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "އިޙްތިރާމް ޤަބޫލުކުރެއްވުން އެދެމެވެ."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "attrs": {
+          "textAlign": null,
+          "indent": 0,
+          "dir": "rtl",
+          "dirLocked": false
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "[ތާރީޚް]"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "attrs": {
+          "textAlign": null,
+          "indent": 0,
+          "dir": "rtl",
+          "dirLocked": false
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "ޚާދިމުކުމް،"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "attrs": {
+          "textAlign": null,
+          "indent": 0,
+          "dir": "rtl",
+          "dirLocked": false
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "(ސޮއި)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "attrs": {
+          "textAlign": null,
+          "indent": 0,
+          "dir": "rtl",
+          "dirLocked": false
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "[ނަން]"
+          },
+          {
+            "type": "hardBreak"
+          },
+          {
+            "type": "text",
+            "text": "[ކާޑު ނަންބަރު]"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "attrs": {
+          "textAlign": "end",
+          "indent": 0,
+          "dir": "rtl",
+          "dirLocked": false
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "[އިދާރާގެ ނަން]"
+          },
+          {
+            "type": "hardBreak"
+          },
+          {
+            "type": "text",
+            "text": "[ރަށް]، ދިވެހިރާއްޖެ"
+          }
+        ]
+      }
+    ]
+  }
+}
