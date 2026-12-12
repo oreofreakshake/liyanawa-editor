@@ -106,6 +106,11 @@ export function Editor({
   checker?: Checker | null;
 }) {
   const [showIsolation, setShowIsolation] = useState(false);
+  const [touch] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(pointer: coarse)").matches,
+  );
   const shortcut = useShortcutText();
   const runRef = useRef<(action: string) => void>(() => {});
   useEffect(() => {
@@ -395,7 +400,9 @@ export function Editor({
           } ${showIsolation ? "show-runs" : ""}`}
         >
           <EditorContent editor={editor} className="print:hidden" />
-          {checker && <SpellMenu editor={editor} checker={checker} />}
+          {checker && (
+            <SpellMenu editor={editor} checker={checker} openOnClick={touch} />
+          )}
           {paged && <PageSheets pages={pages} />}
           <table className="hidden w-full border-collapse print:table">
             <thead>

@@ -81,7 +81,13 @@ function NameField({
   );
 }
 
-export function Workspace({ demoHtml }: { demoHtml: string }) {
+export function Workspace({
+  demoHtml,
+  samples,
+}: {
+  demoHtml: string;
+  samples: Record<string, string>;
+}) {
   const [docs, setDocs] = useState<DocumentMeta[]>([]);
   const [current, setCurrent] = useState<StoredDocument | null>(null);
   const [saveState, setSaveState] = useState<SaveState>("saved");
@@ -158,10 +164,16 @@ export function Workspace({ demoHtml }: { demoHtml: string }) {
         list = [];
       }
       setDocs(list);
-      if (list[0]) setCurrent(await documentStore().open(list[0].id));
+      const url = new URL(window.location.href);
+      const sample = samples[url.searchParams.get("sample") ?? ""];
+      if (sample) {
+        url.searchParams.delete("sample");
+        window.history.replaceState(null, "", url);
+        await create(htmlToContent(sample));
+      } else if (list[0]) setCurrent(await documentStore().open(list[0].id));
       else await create(htmlToContent(demoHtml));
     })();
-  }, [create, demoHtml]);
+  }, [create, demoHtml, samples]);
 
   useEffect(() => {
     const save = () => void flush();

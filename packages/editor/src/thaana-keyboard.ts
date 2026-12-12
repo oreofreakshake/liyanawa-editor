@@ -77,6 +77,15 @@ export const ThaanaKeyboard = Extension.create<
             view.dispatch(view.state.tr.insertText(mapped).scrollIntoView());
             return true;
           },
+          handleTextInput(view, from, to, text) {
+            if (!storage.layout) return false;
+            const keys = layouts[storage.layout].keys;
+            const chars = [...text];
+            if (!chars.every((c) => keys[c])) return false;
+            const mapped = chars.map((c) => keys[c]).join("");
+            view.dispatch(view.state.tr.insertText(mapped, from, to));
+            return true;
+          },
           handleDOMEvents: {
             keyup(_view, event) {
               if (armed && (event.key === "Alt" || event.key === "Shift")) {

@@ -134,7 +134,17 @@ export const Spellcheck = Extension.create<
           if (storage.ignored.has(word) || storage.personal.has(word)) continue;
           if (empty && head >= from && head <= to) continue;
           decorations.push(
-            Decoration.inline(from, to, { class: "spelling-error" }, { word }),
+            Decoration.inline(
+              from,
+              to,
+              { class: "spelling-error" },
+              {
+                word,
+                suggestions: issue.suggestions?.length
+                  ? issue.suggestions
+                  : undefined,
+              },
+            ),
           );
         }
       }
@@ -194,5 +204,10 @@ export function misspellingAt(
 ) {
   const found = spellcheckKey.getState(state)?.find(pos, pos)[0];
   if (!found) return null;
-  return { from: found.from, to: found.to, word: found.spec.word as string };
+  return {
+    from: found.from,
+    to: found.to,
+    word: found.spec.word as string,
+    suggestions: found.spec.suggestions as string[] | undefined,
+  };
 }

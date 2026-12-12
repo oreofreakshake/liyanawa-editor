@@ -11,6 +11,23 @@ const demoHtml = [
   "<p>The word ރާއްޖެ means Maldives.</p>",
 ].join("");
 
+const sampleLetterHtml = [
+  '<p style="text-align: center">بسم الله الرحمن الرحيم</p>',
+  '<p style="text-align: end">ވެށި ރައްކާތެރިކުރުމުގެ ޖަމްޢިއްޔާ<br>ހިތަދޫ، އައްޑޫ ސިޓީ</p>',
+  "<p>އައްޑޫ ސިޓީ ކައުންސިލްގެ ސެކްރެޓޭރިއެޓަށް،</p>",
+  "<p>ވެދުން ސަލާމަށް ފަހު ދަންނަވަމެވެ.</p>",
+  '<p style="text-align: justify">ކައުންސިލްގެ ފަރާތުން އަބަދުވެސް ދެއްވާ އެއްބާރުލުމށް ވަރަށް ބޮޑަށް ޝުކުރު ދަންނަވަމެވެ. ރަށުގެ ކުނި މެނޭޖްކުރުމުގެ ޕްރޮޖެކްޓް (Waste Management Plan 2027) ކުރިއަށް ގެންދިއުމަށް ބޭނުންވާ މަޢުލޫމާތ ވީހާވެސް އަވަހަކަށް ފޮނުއްވައިދެއްވުމަށް އެދެމެވެ.</p>',
+  "<p>We have attached the the project plan and a updated budget for your review.</p>",
+  '<p style="text-align: justify">މި މަސައްކަތް ކުރިއަށް ގެންދިއުމަސް ކައުންސިލްގެ ލަފާ ހޯދުމަކީ ވަރަށް މުހިންމު ކަމެކެވެ. ބައްދަލުވުމަކަށް ވަގުތު ދެއްވައިފިނަމަ ވަރަށް ބޮޑަށް އުފާކުރާނަމެވެ.</p>',
+  "<p>އިޙްތިރާމް ޤަބޫލުކުރެއްވުން އެދެމެވެ.</p>",
+  "<p>15 ޑިސެމްބަރު 2026</p>",
+  "<p>ޚާދިމުކުމް،</p>",
+  "<p>(ސޮއި)</p>",
+  "<p>ޖަމްޢިއްޔާގެ ރައީސް</p>",
+].join("");
+
+const samples = { letter: sampleLetterHtml };
+
 export default function WritePage() {
-  return <WorkspaceLoader demoHtml={demoHtml} />;
+  return <WorkspaceLoader demoHtml={demoHtml} samples={samples} />;
 }

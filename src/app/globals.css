@@ -308,6 +308,13 @@
   }
 }
 
+@media screen and (max-width: 639px) {
+  .ProseMirror [style*="justify"] {
+    /* biome-ignore lint/complexity/noImportantStyles: overrides the paragraph's inline alignment */
+    text-align: start !important;
+  }
+}
+
 .spelling-error {
   text-decoration: underline wavy var(--destructive);
   text-decoration-skip-ink: none;

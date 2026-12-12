@@ -7,6 +7,12 @@ const Workspace = dynamic(
   { ssr: false },
 );
 
-export function WorkspaceLoader({ demoHtml }: { demoHtml: string }) {
-  return <Workspace demoHtml={demoHtml} />;
+export function WorkspaceLoader({
+  demoHtml,
+  samples,
+}: {
+  demoHtml: string;
+  samples: Record<string, string>;
+}) {
+  return <Workspace demoHtml={demoHtml} samples={samples} />;
 }

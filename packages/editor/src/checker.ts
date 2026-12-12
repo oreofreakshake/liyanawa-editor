@@ -1,4 +1,8 @@
-export type CheckerIssue = { start: number; end: number };
+export type CheckerIssue = {
+  start: number;
+  end: number;
+  suggestions?: string[];
+};
 
 export type Checker = {
   check(

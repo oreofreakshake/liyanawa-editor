@@ -415,12 +415,11 @@ export function Toolbar({
         trigger={
           <>
             <Icon icon={KeyboardIcon} />
-            <span className="hidden sm:inline">
-              {layout ? "Thaana" : "English"}
-            </span>
+            {layout ? "Thaana" : "English"}
           </>
         }
         width="w-56"
+        className="max-sm:order-first"
       >
         <DropdownMenuLabel>Keyboard</DropdownMenuLabel>
         <DropdownMenuRadioGroup
@@ -513,12 +512,14 @@ function Menu({
   trigger,
   pressed,
   width,
+  className = "",
   children,
 }: {
   label: string;
   trigger: ReactNode;
   pressed?: boolean;
   width: string;
+  className?: string;
   children: ReactNode;
 }) {
   return (
@@ -527,7 +528,7 @@ function Menu({
         title={label}
         aria-label={label}
         data-pressed={pressed || undefined}
-        className="inline-flex h-8 shrink-0 items-center gap-1 rounded-[9px] px-2 text-[13px] whitespace-nowrap text-body outline-none transition-colors hover:bg-panel focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-panel data-pressed:bg-panel"
+        className={`inline-flex h-8 shrink-0 items-center gap-1 rounded-[9px] px-2 text-[13px] whitespace-nowrap text-body outline-none transition-colors hover:bg-panel focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-panel data-pressed:bg-panel ${className}`}
       >
         {trigger}
         <Icon icon={ArrowDown01Icon} className="size-3 text-muted-foreground" />

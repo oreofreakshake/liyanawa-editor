@@ -15,6 +15,8 @@ import {
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
 
+const THAANA = /[ހ-ޱ]/;
+
 type Menu = {
   from: number;
   to: number;
@@ -50,8 +52,9 @@ export function SpellMenu({
         ...found,
         x: event.clientX,
         y: event.clientY,
-        suggestions: null,
+        suggestions: found.suggestions ?? null,
       });
+      if (found.suggestions) return;
       checker
         .suggest(found.word)
         .then((suggestions) =>
@@ -95,8 +98,8 @@ export function SpellMenu({
         {menu?.suggestions?.map((s) => (
           <DropdownMenuItem
             key={s}
-            lang="dv"
-            dir="rtl"
+            lang={THAANA.test(s) ? "dv" : "en"}
+            dir={THAANA.test(s) ? "rtl" : "ltr"}
             className="text-[16px]"
             onSelect={() => replace(s)}
           >
