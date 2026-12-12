@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { templates } from "@/templates";
 
-export const metadata: Metadata = { title: "Documentation | Liyanawa" };
+export const metadata: Metadata = { title: "Templates | Liyanawa Editor" };
 
 export default function TemplatesDocs() {
   return (

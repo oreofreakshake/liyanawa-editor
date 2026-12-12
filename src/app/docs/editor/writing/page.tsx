@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-export const metadata: Metadata = { title: "Documentation | Liyanawa" };
+export const metadata: Metadata = {
+  title: "Writing mixed text | Liyanawa Editor",
+};
 
 const Run = ({ children }: { children: ReactNode }) => (
   <bdi dir="ltr" className="run-mark">
@@ -14,7 +16,7 @@ export default function Writing() {
     <>
       <h1>Writing mixed text</h1>
       <p className="lead">
-        Liyanawa keeps Dhivehi, English and numbers in order on its own.
+        Liyanawa Editor keeps Dhivehi, English and numbers in order on its own.
       </p>
 
       <h2>Own direction</h2>
@@ -39,7 +41,7 @@ export default function Writing() {
       <h2>Type it the way it reads</h2>
       <p>
         Write <code>50%</code>, not <code>%50</code>. The Word workaround shows
-        up backwards in Liyanawa.
+        up backwards in the editor.
       </p>
     </>
   );

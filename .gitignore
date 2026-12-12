@@ -14,7 +14,7 @@ node_modules/
 /coverage
 
 # next.js
-/.next/
+.next/
 /out/
 
 # production
@@ -47,7 +47,7 @@ next-env.d.ts
 AGENTS.md
 DESIGN.md
 packages/thaana-bidi/fixtures/README.md
-scripts/
+/scripts/
 
 # Real documents used as reference (never committed)
 private/

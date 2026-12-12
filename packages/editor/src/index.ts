@@ -19,7 +19,10 @@ export {
   readDocument,
 } from "./import/file";
 export { type LayoutId, layouts } from "./layouts";
+export { MiniEditor } from "./mini-editor";
 export { isTauri, onOpenedFiles, setDocumentTitle } from "./native";
+export { SpellMenu } from "./spell-menu";
+export { Spellcheck } from "./spellcheck";
 export {
   ThaanaKeyboard,
   type ThaanaKeyboardStorage,

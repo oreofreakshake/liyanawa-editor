@@ -28,7 +28,7 @@ editor, typed and pasted, and after export to Word.
 - Phonetic Thaana keyboard; switch to English from the keyboard menu or with Alt + Shift
 - Pluggable spell checking through the `Checker` interface in `packages/editor`
 - Templates: official letter, memo, meeting minutes, invoice, news article
-- Liyanawa files (.liyanawa), opening Word files, export to Word (.docx) and PDF
+- Liyanawa files (.liy), opening Word files, export to Word (.docx) and PDF
 - No account and no server: documents are saved in the browser (for now)
 
 ## Getting started

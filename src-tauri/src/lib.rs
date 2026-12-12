@@ -28,7 +28,7 @@ fn take_opened_files(opened: tauri::State<OpenedFiles>) -> Vec<String> {
   std::mem::take(&mut *opened.0.lock().unwrap())
 }
 
-const OPENABLE: [&str; 3] = ["liyanawa", "docx", "json"];
+const OPENABLE: [&str; 3] = ["liy", "docx", "json"];
 
 fn openable(path: &Path) -> bool {
   path.is_file()

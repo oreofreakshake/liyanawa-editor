@@ -1,44 +1,52 @@
-import { Shortcut } from "editor/ui/shortcut";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Documentation | Liyanawa" };
+export const metadata: Metadata = { title: "Help | Liyanawa" };
 
 export default function GettingStarted() {
   return (
     <>
       <h1>Getting started</h1>
       <p className="lead">
-        Liyanawa is a free editor for Dhivehi documents that also contain
-        English, numbers and symbols. It runs in your browser, with nothing to
-        install.
+        Liyanawa checks your Dhivehi and English as you type, in the apps you
+        already use.
       </p>
 
-      <h2>Where your documents are</h2>
+      <h2>1. Install it</h2>
       <p>
-        Documents are saved in this browser as you type. There is no account and
-        nothing is sent to a server. Clearing your browser data deletes them, so
-        keep a copy of anything important: <strong>File, Download</strong>.
+        Pick the app you write in most: Microsoft Word, Chrome or Edge, or the
+        Windows or Mac app, which works in every other app.{" "}
+        <Link href="/docs/install">How to install</Link>.
       </p>
 
-      <h2>Thaana and English</h2>
+      <h2>2. Write as usual</h2>
       <p>
-        The keyboard starts in Thaana. Switch with the keyboard menu in the
-        toolbar or press <Shortcut keys={["alt", "shift"]} />
+        There is nothing to turn on. Words with a mistake get a red line once
+        you finish typing them.
+      </p>
+      <p className="example" lang="dv" dir="rtl">
+        އަހަރެން <span className="spelling-error">ދިވެހް</span> ބަހުން ލިޔަމެވެ
+      </p>
+
+      <h2>3. Fix it</h2>
+      <p>
+        Click the underlined word and pick a suggestion.{" "}
+        <Link href="/docs/checking">More on fixing mistakes</Link>.
       </p>
 
       <h2>Next</h2>
       <ul>
         <li>
-          <Link href="/docs/writing">Writing mixed text</Link>: how Liyanawa
-          keeps English and numbers in place.
+          <Link href="/docs/dictionary">Personal dictionary</Link>: stop names
+          and terms from being marked.
         </li>
         <li>
-          <Link href="/docs/keyboard">Thaana keyboard</Link>: the full key map.
+          <Link href="/docs/privacy">Privacy and offline use</Link>: what stays
+          on your computer.
         </li>
         <li>
-          <Link href="/docs/spelling">Spell check</Link>: fixing mistakes and
-          adding your own words.
+          <Link href="/docs/editor">Liyanawa Editor</Link>: the free editor with
+          the checker built in.
         </li>
       </ul>
     </>

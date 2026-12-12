@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Documentation | Liyanawa" };
+export const metadata: Metadata = {
+  title: "Files and export | Liyanawa Editor",
+};
 
 export default function ExportDocs() {
   return (
@@ -10,15 +12,15 @@ export default function ExportDocs() {
 
       <h2>Liyanawa files</h2>
       <p>
-        A <code>.liyanawa</code> file keeps everything exactly as you wrote it.{" "}
+        A <code>.liy</code> file keeps everything exactly as you wrote it.{" "}
         <strong>Download</strong> saves one. In the desktop app,{" "}
         <strong>Save</strong> writes back to the file you opened and{" "}
         <strong>Save As</strong> picks a new one.
       </p>
       <p>
-        <strong>Open</strong> opens a <code>.liyanawa</code> file, a Word file,
-        or a <code>.json</code> backup from an older version as a new document.
-        The desktop app also opens them with a double-click.
+        <strong>Open</strong> opens a <code>.liy</code> file, a Word file, or a{" "}
+        <code>.json</code> backup from an older version as a new document. The
+        desktop app also opens them with a double-click.
       </p>
 
       <h2>Opening Word files</h2>
@@ -53,8 +55,8 @@ export default function ExportDocs() {
       <h2>Keep copies</h2>
       <p>
         Documents live only in this browser or app. Clearing browser data
-        deletes them, so download a <code>.liyanawa</code> copy of anything you
-        want to keep.
+        deletes them, so download a <code>.liy</code> copy of anything you want
+        to keep.
       </p>
     </>
   );

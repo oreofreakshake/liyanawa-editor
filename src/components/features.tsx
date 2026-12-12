@@ -7,25 +7,29 @@ import {
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import { layouts } from "editor/layouts";
 import type { ReactNode } from "react";
+import { Backdrop, type Tone } from "@/components/visuals";
 
 function Card({
   label,
   text,
   children,
-  className = "bg-panel",
+  tone,
 }: {
   label: string;
   text: string;
   children: ReactNode;
-  className?: string;
+  tone?: Tone;
 }) {
   return (
-    <div
-      className={`flex min-h-[20rem] flex-col justify-between gap-10 rounded-2xl p-5 md:min-h-[26rem] ${className}`}
-    >
-      {children}
-      <div>
-        <p className="text-[15px] text-muted-foreground">{label}</p>
+    <div className="relative isolate flex min-h-[20rem] flex-col justify-between gap-10 overflow-hidden rounded-2xl bg-panel p-5 md:min-h-[26rem]">
+      {tone && <Backdrop tone={tone} />}
+      <div className="relative">{children}</div>
+      <div className={`relative ${tone ? "text-white" : ""}`}>
+        <p
+          className={`text-[15px] ${tone ? "text-white/80" : "text-muted-foreground"}`}
+        >
+          {label}
+        </p>
         <p className="mt-1 text-[16px] leading-[1.45]">{text}</p>
       </div>
     </div>
@@ -43,7 +47,7 @@ function KeyboardDemo() {
           <span
             // biome-ignore lint/suspicious/noArrayIndexKey: letters repeat
             key={i}
-            className="relative flex aspect-[5/6] w-11 items-center justify-center rounded-[10px] border border-border shadow-[inset_0_-2px_0_var(--border)]"
+            className="relative flex aspect-[5/6] w-9 items-center sm:w-11 justify-center rounded-[10px] border border-border shadow-[inset_0_-2px_0_var(--border)]"
           >
             <span className="absolute top-1 left-1.5 text-[10px] leading-none text-muted-foreground">
               {key.toUpperCase()}
@@ -100,7 +104,7 @@ export function Features() {
         <Card
           label="Thaana keyboard"
           text="Phonetic Thaana on any computer, one tap from English."
-          className="bg-panel bg-[radial-gradient(100%_90%_at_10%_0%,var(--orb-peach),transparent_65%),radial-gradient(90%_80%_at_100%_100%,var(--orb-rose),transparent_60%)]"
+          tone="dusk"
         >
           <KeyboardDemo />
         </Card>

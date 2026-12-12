@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
-import { Amiri, DM_Sans } from "next/font/google";
+import { Amiri, DM_Sans, Inter } from "next/font/google";
 import "./globals.css";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
+  subsets: ["latin"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -15,14 +20,15 @@ const amiri = Amiri({
   adjustFontFallback: false,
 });
 
-const description = "An intuitive Dhivehi text editor";
+const description =
+  "Find and fix Dhivehi and English spelling mistakes in Word, your browser and every app on Windows and Mac.";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL &&
     `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) ??
   process.env.CF_PAGES_URL ??
-  "http://localhost:3000";
+  "https://liyanawa.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -52,8 +58,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       dir="ltr"
-      className={`${dmSans.variable} ${amiri.variable} h-full`}
+      suppressHydrationWarning
+      className={`${dmSans.variable} ${inter.variable} ${amiri.variable} h-full`}
     >
+      <head>
+        <script>{`document.documentElement.classList.add("js")`}</script>
+      </head>
       <body className="min-h-full">{children}</body>
     </html>
   );

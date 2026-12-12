@@ -9,8 +9,8 @@
     "ignoreUnknown": true,
     "includes": [
       "**",
-      "!node_modules",
-      "!.next",
+      "!**/node_modules",
+      "!**/.next",
       "!dist",
       "!build",
       "!templates/source"

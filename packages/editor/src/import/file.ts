@@ -1,7 +1,7 @@
 import type { JSONContent } from "@tiptap/core";
 import { parseDocumentFile } from "../export/file";
 
-export const DOCUMENT_EXTENSION = "liyanawa";
+export const DOCUMENT_EXTENSION = "liy";
 
 export const openFilters = [
   { name: "Documents", extensions: [DOCUMENT_EXTENSION, "docx", "json"] },

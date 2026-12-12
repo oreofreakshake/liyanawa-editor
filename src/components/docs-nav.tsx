@@ -11,14 +11,30 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export const docsPages: [string, string][] = [
-  ["/docs", "Getting started"],
-  ["/docs/writing", "Writing mixed text"],
-  ["/docs/keyboard", "Thaana keyboard"],
-  ["/docs/spelling", "Spell check"],
-  ["/docs/templates", "Templates"],
-  ["/docs/export", "Files and export"],
+export const docsSections: { title: string; pages: [string, string][] }[] = [
+  {
+    title: "Liyanawa",
+    pages: [
+      ["/docs", "Getting started"],
+      ["/docs/install", "Install"],
+      ["/docs/checking", "Fix mistakes"],
+      ["/docs/dictionary", "Personal dictionary"],
+      ["/docs/privacy", "Privacy and offline use"],
+    ],
+  },
+  {
+    title: "Liyanawa Editor",
+    pages: [
+      ["/docs/editor", "Overview"],
+      ["/docs/editor/writing", "Writing mixed text"],
+      ["/docs/editor/keyboard", "Thaana keyboard"],
+      ["/docs/editor/templates", "Templates"],
+      ["/docs/editor/export", "Files and export"],
+    ],
+  },
 ];
+
+export const docsPages = docsSections.flatMap((section) => section.pages);
 
 export function useDocsPath() {
   return (usePathname() ?? "/docs").replace(/(\.html)?\/?$/, "") || "/docs";
@@ -30,7 +46,7 @@ export function DocsNav() {
 
   return (
     <>
-      <div className="sticky top-16 z-20 -mx-6 border-b border-border bg-canvas/85 px-6 py-2.5 backdrop-blur-md md:hidden">
+      <div className="sticky top-16 z-20 -mx-5 border-b border-black/5 bg-[#fdfcfc]/90 px-5 py-2.5 backdrop-blur-md md:hidden">
         <DropdownMenu>
           <DropdownMenuTrigger className="flex h-10 w-full items-center justify-between rounded-xl border border-border bg-card px-4 text-[15px] outline-none data-[state=open]:bg-panel">
             {current[1]}
@@ -61,23 +77,27 @@ export function DocsNav() {
       </div>
 
       <nav
-        aria-label="Documentation"
-        className="hidden md:sticky md:top-24 md:block md:self-start"
+        aria-label="Help"
+        className="hidden space-y-8 md:sticky md:top-24 md:block md:self-start"
       >
-        <p className="px-3 text-[13px] text-muted-foreground">Documentation</p>
-        <ul className="mt-2 space-y-0.5">
-          {docsPages.map(([href, label]) => (
-            <li key={href}>
-              <Link
-                href={href}
-                aria-current={href === path ? "page" : undefined}
-                className="block rounded-lg px-3 py-1.5 text-[14px] text-body transition-colors hover:bg-panel hover:text-foreground aria-[current=page]:bg-panel aria-[current=page]:font-medium aria-[current=page]:text-foreground"
-              >
-                {label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {docsSections.map((section) => (
+          <div key={section.title}>
+            <p className="px-3 text-[13px] text-[#777169]">{section.title}</p>
+            <ul className="mt-2 space-y-0.5">
+              {section.pages.map(([href, label]) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    aria-current={href === path ? "page" : undefined}
+                    className="block rounded-lg px-3 py-1.5 text-[14px] text-[#57534e] transition-colors hover:bg-[#f5f3f1] hover:text-black aria-[current=page]:bg-[#f5f3f1] aria-[current=page]:text-black"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </nav>
     </>
   );

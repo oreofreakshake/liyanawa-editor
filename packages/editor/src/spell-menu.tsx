@@ -27,9 +27,11 @@ type Menu = {
 export function SpellMenu({
   editor,
   checker,
+  openOnClick = false,
 }: {
   editor: Editor;
   checker: Checker;
+  openOnClick?: boolean;
 }) {
   const [menu, setMenu] = useState<Menu | null>(null);
 
@@ -56,9 +58,14 @@ export function SpellMenu({
           setMenu((m) => (m?.from === found.from ? { ...m, suggestions } : m)),
         );
     };
-    dom.addEventListener("contextmenu", onContextMenu);
-    return () => dom.removeEventListener("contextmenu", onContextMenu);
-  }, [editor, checker]);
+    const events: ("contextmenu" | "click")[] = openOnClick
+      ? ["contextmenu", "click"]
+      : ["contextmenu"];
+    for (const name of events) dom.addEventListener(name, onContextMenu);
+    return () => {
+      for (const name of events) dom.removeEventListener(name, onContextMenu);
+    };
+  }, [editor, checker, openOnClick]);
 
   const replace = (text: string) => {
     if (!menu) return;
