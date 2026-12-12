@@ -33,8 +33,10 @@ export interface DocumentStore {
   remove(id: string): Promise<void>;
 }
 
-export const displayName = (doc: Pick<DocumentMeta, "name" | "title">) =>
-  doc.name || doc.title || "Untitled";
+export const UNTITLED = "Untitled document";
+
+export const displayName = (doc: Pick<DocumentMeta, "name">) =>
+  doc.name || UNTITLED;
 
 export function newId(): string {
   if (typeof crypto.randomUUID === "function") return crypto.randomUUID();

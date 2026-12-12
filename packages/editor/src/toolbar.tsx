@@ -109,7 +109,7 @@ export function Toolbar({
           : TextAlignLeftIcon;
 
   return (
-    <div className="no-scrollbar flex max-w-full items-center gap-0.5 overflow-x-auto rounded-[13px] border border-border bg-card p-1 shadow-soft">
+    <div className="no-scrollbar flex w-full items-center gap-0.5 overflow-x-auto rounded-full bg-panel px-2 py-1">
       <ToolButton
         label="Undo"
         disabled={!editor.can().undo()}
@@ -226,6 +226,7 @@ export function Toolbar({
 
       <Menu
         label="Alignment"
+        iconOnly
         trigger={<Icon icon={alignIcon(align)} />}
         width="w-44"
       >
@@ -288,6 +289,7 @@ export function Toolbar({
 
       <Menu
         label="Table"
+        iconOnly
         trigger={<Icon icon={TableIcon} />}
         pressed={inTable}
         width="w-52"
@@ -356,6 +358,7 @@ export function Toolbar({
 
       <Menu
         label="Page"
+        iconOnly
         trigger={<Icon icon={Layout3RowIcon} />}
         pressed={hasHeader || hasFooter}
         width="w-52"
@@ -513,6 +516,7 @@ function Menu({
   pressed,
   width,
   className = "",
+  iconOnly = false,
   children,
 }: {
   label: string;
@@ -520,6 +524,7 @@ function Menu({
   pressed?: boolean;
   width: string;
   className?: string;
+  iconOnly?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -528,10 +533,15 @@ function Menu({
         title={label}
         aria-label={label}
         data-pressed={pressed || undefined}
-        className={`inline-flex h-8 shrink-0 items-center gap-1 rounded-[9px] px-2 text-[13px] whitespace-nowrap text-body outline-none transition-colors hover:bg-panel focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-panel data-pressed:bg-panel ${className}`}
+        className={`inline-flex h-8 shrink-0 items-center rounded-md text-[13px] ${iconOnly ? "w-8 justify-center" : "gap-1 ps-2 pe-1.5"} whitespace-nowrap text-body outline-none transition-colors hover:bg-panel-strong focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-panel-strong data-pressed:bg-panel-strong ${className}`}
       >
         {trigger}
-        <Icon icon={ArrowDown01Icon} className="size-3 text-muted-foreground" />
+        {!iconOnly && (
+          <Icon
+            icon={ArrowDown01Icon}
+            className="size-3.5 text-muted-foreground"
+          />
+        )}
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="start"
@@ -545,7 +555,9 @@ function Menu({
 }
 
 function Divider() {
-  return <span aria-hidden className="mx-1 h-5 w-px shrink-0 bg-border" />;
+  return (
+    <span aria-hidden className="mx-1.5 h-5 w-px shrink-0 bg-border-strong" />
+  );
 }
 
 function ToolButton({
@@ -569,7 +581,7 @@ function ToolButton({
       aria-pressed={pressed}
       disabled={disabled}
       onClick={onClick}
-      className="inline-flex size-8 shrink-0 items-center justify-center rounded-[9px] text-body transition-colors hover:bg-panel disabled:opacity-35 disabled:hover:bg-transparent aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+      className="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-body transition-colors hover:bg-panel-strong disabled:opacity-35 disabled:hover:bg-transparent aria-pressed:bg-panel-strong aria-pressed:text-foreground"
     >
       {children}
     </button>

@@ -6,7 +6,7 @@ export function PageSheets({ pages }: { pages: number }) {
       // biome-ignore lint/suspicious/noArrayIndexKey: sheets are positional
       key={i}
       aria-hidden
-      className="pointer-events-none absolute inset-x-0 -z-10 rounded-xl border border-border bg-card shadow-soft print:hidden"
+      className="pointer-events-none absolute inset-x-0 -z-10 bg-card shadow-page print:hidden"
       style={{ top: i * (PAGE_HEIGHT + PAGE_GAP), height: PAGE_HEIGHT }}
     />
   ));

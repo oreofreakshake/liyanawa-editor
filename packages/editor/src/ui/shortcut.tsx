@@ -3,7 +3,7 @@
 import { Fragment, useSyncExternalStore } from "react";
 import { Kbd, KbdGroup } from "./kbd";
 
-type Key = "mod" | "alt" | "shift" | "enter" | (string & {});
+export type Key = "mod" | "alt" | "shift" | "enter" | (string & {});
 
 const macSymbols: Record<string, string> = {
   alt: "⌥",

@@ -84,7 +84,7 @@ describe.each(stores)("%s", (_, create) => {
     expect((await store.list())[0].name).toBe("Minutes");
   });
 
-  test("a blank name falls back to the title and leaves the path", async () => {
+  test("a blank name shows as Untitled document and leaves the path", async () => {
     const store = create();
     const meta = await store.save({ title: "a", file: file("a") });
     await store.update(meta.id, { name: "Minutes", path: "/d/m.liy" });
@@ -92,7 +92,7 @@ describe.each(stores)("%s", (_, create) => {
     const doc = await store.open(meta.id);
     expect(doc?.name).toBeUndefined();
     expect(doc?.path).toBe("/d/m.liy");
-    expect(displayName(doc ?? { title: "" })).toBe("a");
+    expect(displayName(doc ?? {})).toBe("Untitled document");
   });
 
   test("open returns null for unknown ids", async () => {

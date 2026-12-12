@@ -158,6 +158,7 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --shadow-soft: var(--elevation);
+  --shadow-page: 0 1px 3px rgb(0 0 0 / 0.08), 0 0 0 1px rgb(0 0 0 / 0.04);
 }
 
 @layer base {
@@ -305,6 +306,12 @@
 @media (prefers-reduced-motion: reduce) {
   .protected {
     animation: none;
+  }
+}
+
+@media print {
+  [data-radix-popper-content-wrapper] {
+    display: none;
   }
 }
 

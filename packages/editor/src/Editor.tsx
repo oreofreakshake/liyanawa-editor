@@ -2,7 +2,6 @@
 
 import {
   Add01Icon,
-  ArrowDown01Icon,
   Delete02Icon,
   Doc01Icon,
   FloppyDiskIcon,
@@ -25,6 +24,7 @@ import {
   readDocument,
   splitFileName,
 } from "./import/file";
+import { EditMenu, FormatMenu, InsertMenu, triggerClass } from "./menus";
 import {
   baseName,
   isTauri,
@@ -85,6 +85,7 @@ export function Editor({
   onOpenContent,
   onNew,
   onDelete,
+  logo,
   documentControls,
   status,
   fileName,
@@ -98,6 +99,7 @@ export function Editor({
   onOpenContent?: (content: JSONContent, source?: OpenSource) => void;
   onNew?: () => void;
   onDelete?: () => void;
+  logo?: ReactNode;
   documentControls?: ReactNode;
   status?: ReactNode;
   fileName?: string;
@@ -246,6 +248,9 @@ export function Editor({
       const { toDocxBlob } = await import("./export/docx");
       await download(await toDocxBlob(json), `${base}.docx`);
     } else if (action === "print") {
+      await new Promise((done) =>
+        requestAnimationFrame(() => requestAnimationFrame(done)),
+      );
       await print();
     } else if (action === "delete") {
       onDelete?.();
@@ -261,73 +266,77 @@ export function Editor({
   runRef.current = run;
 
   return (
-    <div className="min-h-screen bg-canvas print:bg-white">
-      <header className="sticky top-0 z-20 border-b border-border bg-canvas/85 backdrop-blur-md print:hidden">
-        <div className="mx-auto flex h-14 max-w-[1100px] items-center gap-2 px-4">
-          <div className="flex min-w-0 flex-1 items-center gap-2">
-            {documentControls}
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
-            {status}
-            <DropdownMenu>
-              <DropdownMenuTrigger className={triggerClass}>
-                File
-                <Icon
-                  icon={ArrowDown01Icon}
-                  className="size-3.5 text-muted-foreground"
-                />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-60">
-                <DropdownMenuItem onSelect={() => run("open")}>
-                  <Icon icon={FolderOpenIcon} />
-                  Open…
-                  <DropdownMenuShortcut>
-                    {shortcut(["mod", "O"])}
-                  </DropdownMenuShortcut>
-                </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => run("save")}>
-                  <Icon icon={FloppyDiskIcon} />
-                  {isTauri() ? "Save" : "Download"}
-                  <DropdownMenuShortcut>
-                    {shortcut(["mod", "S"])}
-                  </DropdownMenuShortcut>
-                </DropdownMenuItem>
-                {isTauri() && (
-                  <DropdownMenuItem onSelect={() => run("save-as")}>
-                    <Icon icon={FloppyDiskIcon} />
-                    Save As…
+    <div className="min-h-screen bg-panel print:min-h-0 print:bg-white">
+      <header className="sticky top-0 z-20 border-b border-border bg-card print:hidden">
+        <div className="flex items-center gap-3 px-3 pt-2 sm:px-4">
+          {logo && <div className="flex shrink-0">{logo}</div>}
+          <div className="min-w-0 flex-1">
+            <div className="flex h-8 min-w-0 items-center gap-1">
+              {documentControls}
+              {status}
+            </div>
+            <nav aria-label="Menu" className="-ms-2 flex h-8 items-center">
+              <DropdownMenu>
+                <DropdownMenuTrigger className={triggerClass}>
+                  File
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="w-60">
+                  <DropdownMenuItem onSelect={() => run("open")}>
+                    <Icon icon={FolderOpenIcon} />
+                    Open…
                     <DropdownMenuShortcut>
-                      {shortcut(["mod", "shift", "S"])}
+                      {shortcut(["mod", "O"])}
                     </DropdownMenuShortcut>
                   </DropdownMenuItem>
-                )}
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onSelect={() => run("export-docx")}>
-                  <Icon icon={Doc01Icon} />
-                  Export to Word
-                  <DropdownMenuShortcut>.docx</DropdownMenuShortcut>
-                </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => run("print")}>
-                  <Icon icon={PrinterIcon} />
-                  Save as PDF
-                  <DropdownMenuShortcut>
-                    {shortcut(["mod", "P"])}
-                  </DropdownMenuShortcut>
-                </DropdownMenuItem>
-                {onDelete && (
-                  <>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem
-                      variant="destructive"
-                      onSelect={() => run("delete")}
-                    >
-                      <Icon icon={Delete02Icon} />
-                      Delete document
+                  <DropdownMenuItem onSelect={() => run("save")}>
+                    <Icon icon={FloppyDiskIcon} />
+                    {isTauri() ? "Save" : "Download"}
+                    <DropdownMenuShortcut>
+                      {shortcut(["mod", "S"])}
+                    </DropdownMenuShortcut>
+                  </DropdownMenuItem>
+                  {isTauri() && (
+                    <DropdownMenuItem onSelect={() => run("save-as")}>
+                      <Icon icon={FloppyDiskIcon} />
+                      Save As…
+                      <DropdownMenuShortcut>
+                        {shortcut(["mod", "shift", "S"])}
+                      </DropdownMenuShortcut>
                     </DropdownMenuItem>
-                  </>
-                )}
-              </DropdownMenuContent>
-            </DropdownMenu>
+                  )}
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onSelect={() => run("export-docx")}>
+                    <Icon icon={Doc01Icon} />
+                    Export to Word
+                    <DropdownMenuShortcut>.docx</DropdownMenuShortcut>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => run("print")}>
+                    <Icon icon={PrinterIcon} />
+                    Save as PDF
+                    <DropdownMenuShortcut>
+                      {shortcut(["mod", "P"])}
+                    </DropdownMenuShortcut>
+                  </DropdownMenuItem>
+                  {onDelete && (
+                    <>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem
+                        variant="destructive"
+                        onSelect={() => run("delete")}
+                      >
+                        <Icon icon={Delete02Icon} />
+                        Delete document
+                      </DropdownMenuItem>
+                    </>
+                  )}
+                </DropdownMenuContent>
+              </DropdownMenu>
+              <EditMenu editor={editor} />
+              <InsertMenu editor={editor} />
+              <FormatMenu editor={editor} />
+            </nav>
+          </div>
+          <div className="flex shrink-0 items-center gap-2">
             {onNew &&
               (templates.length > 0 ? (
                 <DropdownMenu>
@@ -378,25 +387,24 @@ export function Editor({
             />
           </div>
         </div>
+        <div className="px-3 pt-1.5 pb-2 sm:px-4">
+          <Toolbar
+            editor={editor}
+            showIsolation={showIsolation}
+            onShowIsolation={setShowIsolation}
+          />
+        </div>
       </header>
 
-      <div className="sticky top-14 z-10 flex justify-center px-2 pt-4 sm:px-4 print:hidden">
-        <Toolbar
-          editor={editor}
-          showIsolation={showIsolation}
-          onShowIsolation={setShowIsolation}
-        />
-      </div>
-
-      <main className="px-4 pt-6 pb-24 print:p-0">
+      <main className="px-2 pt-4 pb-24 sm:px-4 sm:pt-5 print:p-0">
         <article
           style={
             paged
               ? { minHeight: pages * (PAGE_HEIGHT + PAGE_GAP) - PAGE_GAP }
               : undefined
           }
-          className={`relative isolate mx-auto w-full max-w-[794px] rounded-xl px-(--page-x) py-(--page-y) [--page-x:1.5rem] [--page-y:2.5rem] sm:[--page-x:4rem] sm:[--page-y:4rem] md:[--page-x:76px] md:[--page-y:76px] print:max-w-none print:rounded-none print:border-0 print:p-0 print:shadow-none ${
-            paged ? "" : "border border-border bg-card shadow-soft"
+          className={`relative isolate mx-auto w-full max-w-[794px] print:min-h-0! px-(--page-x) py-(--page-y) [--page-x:1.5rem] [--page-y:2.5rem] sm:[--page-x:4rem] sm:[--page-y:4rem] md:[--page-x:76px] md:[--page-y:76px] print:max-w-none print:border-0 print:p-0 print:shadow-none ${
+            paged ? "" : "bg-card shadow-page"
           } ${showIsolation ? "show-runs" : ""}`}
         >
           <EditorContent editor={editor} className="print:hidden" />
@@ -417,7 +425,10 @@ export function Editor({
             </tfoot>
             <tbody>
               <tr>
-                <td ref={printBody} className={`p-0 ${pageClass}`} />
+                <td
+                  ref={printBody}
+                  className={`p-0 ${pageClass} print:min-h-0`}
+                />
               </tr>
             </tbody>
           </table>
@@ -432,6 +443,3 @@ const printFrameClass = (space: string) =>
 
 const newClass =
   "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-primary ps-3 pe-4 text-[14px] text-primary-foreground outline-none transition-colors hover:bg-primary-active focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-primary-active";
-
-const triggerClass =
-  "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-[14px] whitespace-nowrap shadow-soft outline-none transition-colors hover:bg-panel focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-panel";

@@ -34,6 +34,7 @@ import {
   type DocumentPatch,
   displayName,
   type StoredDocument,
+  UNTITLED,
 } from "store";
 import { getChecker } from "@/checker";
 import { LogoMark } from "@/components/logo";
@@ -76,7 +77,7 @@ function NameField({
           requestAnimationFrame(() => e.currentTarget?.blur());
         }
       }}
-      className="h-9 min-w-0 max-w-[min(28rem,100%)] truncate rounded-full bg-transparent px-3 text-[15px] outline-none field-sizing-content placeholder:text-foreground transition-colors hover:bg-panel focus:bg-panel focus-visible:ring-2 focus-visible:ring-ring"
+      className="-ms-2 h-8 min-w-0 max-w-[min(28rem,100%)] truncate rounded-md bg-transparent px-2 text-[18px] outline-none field-sizing-content placeholder:text-foreground transition-colors hover:bg-panel focus:bg-panel focus-visible:ring-2 focus-visible:ring-ring"
     />
   );
 }
@@ -255,36 +256,40 @@ export function Workspace({
         ? "Saving"
         : "Saved";
 
+  const mark = (
+    <span className="flex size-9 items-center justify-center rounded-[10px] bg-primary">
+      <LogoMark className="h-5 w-auto invert" />
+    </span>
+  );
+  const logo = isTauri() ? (
+    mark
+  ) : (
+    <Link
+      href="/"
+      aria-label="Liyanawa home"
+      className="rounded-[10px] outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      {mark}
+    </Link>
+  );
+
   const documentControls = (
     <>
-      {isTauri() ? (
-        <span className="shrink-0 px-1">
-          <LogoMark className="h-7 w-auto" />
-        </span>
-      ) : (
-        <Link href="/" aria-label="Liyanawa home" className="shrink-0 px-1">
-          <LogoMark className="h-7 w-auto" />
-        </Link>
-      )}
-      <span
-        aria-hidden
-        className="hidden h-5 w-px shrink-0 bg-border sm:block"
-      />
       <NameField
         key={`${current.id}:${current.name}`}
         name={current.name ?? ""}
-        placeholder={current.title || "Untitled"}
+        placeholder={UNTITLED}
         onRename={(name) => update({ name })}
       />
       <DropdownMenu>
         <DropdownMenuTrigger
           aria-label="Your documents"
-          className="-ms-1 inline-flex size-8 shrink-0 items-center justify-center rounded-full outline-none transition-colors hover:bg-panel focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-panel"
+          className="inline-flex size-8 shrink-0 items-center justify-center rounded-md outline-none transition-colors hover:bg-panel focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-panel"
         >
           <HugeiconsIcon
             icon={ArrowDown01Icon}
             strokeWidth={1.6}
-            className="size-3.5 shrink-0 text-muted-foreground"
+            className="size-4 shrink-0 text-muted-foreground"
           />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-72">
@@ -307,7 +312,7 @@ export function Workspace({
   const status = (
     <span
       title={statusText}
-      className="flex size-9 items-center justify-center text-muted-foreground"
+      className="flex size-8 shrink-0 items-center justify-center text-muted-foreground"
     >
       <HugeiconsIcon
         aria-hidden="true"
@@ -340,6 +345,7 @@ export function Workspace({
       onOpenContent={create}
       onNew={() => create({ type: "doc", content: [] })}
       onDelete={remove}
+      logo={logo}
       documentControls={documentControls}
       status={status}
       fileName={name}
