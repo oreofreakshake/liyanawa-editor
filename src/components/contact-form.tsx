@@ -4,7 +4,7 @@ import Link from "next/link";
 import { type FormEvent, type ReactNode, useState } from "react";
 import { links } from "@/links";
 
-const field =
+export const field =
   "h-11 w-full rounded-xl border border-[#ebe8e4] bg-white px-3.5 text-[16px] outline-none transition-[border-color,box-shadow] placeholder:text-[#a8a29e] focus:border-black/30 focus:shadow-[0_0_0_3px_rgba(0,0,0,0.05)]";
 
 const sizes = [
@@ -22,7 +22,7 @@ const topics = [
   "Something else",
 ];
 
-function Field({
+export function Field({
   label,
   name,
   children,
@@ -43,13 +43,21 @@ function Field({
   );
 }
 
-function Select({ name, options }: { name: string; options: string[] }) {
+export function Select({
+  name,
+  options,
+  required = true,
+}: {
+  name: string;
+  options: string[];
+  required?: boolean;
+}) {
   return (
     <span className="relative block">
       <select
         id={name}
         name={name}
-        required
+        required={required}
         defaultValue=""
         className={`${field} appearance-none pe-10 invalid:text-[#a8a29e]`}
       >

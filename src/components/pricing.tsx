@@ -119,7 +119,7 @@ export function Pricing() {
         <div className="px-2 sm:px-5">
           <h1
             style={{ "--d": "0ms" } as CSSProperties}
-            className="rise text-[36px] leading-[40px] font-light tracking-[-0.02em] md:text-[44px] md:leading-[48px]"
+            className="rise text-[36px] leading-[40px] font-normal tracking-[-0.02em] md:text-[44px] md:leading-[48px]"
           >
             Pricing for every writer
           </h1>

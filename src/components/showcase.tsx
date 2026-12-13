@@ -10,8 +10,8 @@ import { demoTexts } from "@/content";
 type Tab = keyof typeof demoTexts;
 
 const tabs: { id: Tab; label: string; tone: Tone }[] = [
-  { id: "browser", label: "Browser", tone: "lagoon" },
-  { id: "editor", label: "Editor", tone: "sunset" },
+  { id: "editor", label: "Editor", tone: "lagoon" },
+  { id: "browser", label: "Browser", tone: "sunset" },
   { id: "notepad", label: "Notepad", tone: "reef" },
 ];
 
@@ -111,32 +111,117 @@ export function Browser({ children }: { children: ReactNode }) {
   );
 }
 
+function Chevron() {
+  return (
+    <svg
+      viewBox="0 0 12 12"
+      aria-hidden="true"
+      className="size-2.5 shrink-0 text-[#a8a29e]"
+    >
+      <path
+        d="m3 4.5 3 3 3-3"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function Tool({ children }: { children: ReactNode }) {
+  return (
+    <span className="flex size-6 shrink-0 items-center justify-center rounded-md">
+      {children}
+    </span>
+  );
+}
+
+function Pick({ children }: { children: ReactNode }) {
+  return (
+    <span className="flex h-6 shrink-0 items-center gap-1 rounded-md ps-1.5 pe-1 whitespace-nowrap">
+      {children}
+      <Chevron />
+    </span>
+  );
+}
+
+const rule = <span className="mx-1 h-3.5 w-px shrink-0 bg-[#d6d3d1]" />;
+
 export function EditorWindow({ children }: { children: ReactNode }) {
   return (
     <Window>
-      <div className="relative flex h-12 items-center border-b border-black/[0.07] bg-[#f6f6f6] px-4">
-        <Lights />
-        <span className="absolute inset-x-0 text-center text-[13px] font-medium text-[#3a3a3c]">
-          Letter.liy
-        </span>
+      <div className="border-b border-[#e7e5e4] bg-white">
+        <div className="flex items-center gap-2.5 px-3 pt-2.5 sm:px-4">
+          <span className="flex size-7 shrink-0 items-center justify-center rounded-[8px] bg-black">
+            <LogoMark className="h-4 w-auto invert" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[13px] leading-[18px] text-[#1c1917]">
+              Letter to the Ministry
+            </p>
+            <p className="flex gap-3 text-[11px] leading-[16px] text-[#44403b]">
+              <span>File</span>
+              <span>Edit</span>
+              <span>Insert</span>
+              <span>Format</span>
+            </p>
+          </div>
+          <span className="flex h-6 shrink-0 items-center gap-1 rounded-full bg-black ps-2 pe-2.5 text-[11px] text-white">
+            <span aria-hidden="true">+</span>
+            New
+          </span>
+        </div>
+        <div className="px-2 pt-2 pb-2 sm:px-3">
+          <div className="flex items-center gap-0.5 overflow-hidden rounded-full bg-[#f5f3f1] px-2 py-0.5 text-[11px] text-[#44403b]">
+            <Pick>Thaana</Pick>
+            {rule}
+            <Tool>
+              <Icon
+                d="M7 5 4 8l3 3M4.5 8H12a4 4 0 0 1 0 8H9"
+                className="size-3.5"
+              />
+            </Tool>
+            <Tool>
+              <Icon
+                d="m13 5 3 3-3 3M15.5 8H8a4 4 0 0 0 0 8h3"
+                className="size-3.5"
+              />
+            </Tool>
+            {rule}
+            <Pick>Normal</Pick>
+            <Pick>AK Rasmee</Pick>
+            <Pick>17</Pick>
+            {rule}
+            <Tool>
+              <span className="font-semibold">B</span>
+            </Tool>
+            <Tool>
+              <span className="italic">I</span>
+            </Tool>
+            <Tool>
+              <span className="underline">U</span>
+            </Tool>
+            {rule}
+            <Tool>
+              <Icon d="M4 6h12M8 10h8M4 14h12" className="size-3.5" />
+            </Tool>
+          </div>
+        </div>
       </div>
-      <div className="flex h-10 items-center gap-1 border-b border-black/[0.06] bg-white px-4 text-[13px] text-[#3a3a3c]">
-        <span className="rounded-md px-2 py-1 font-semibold">B</span>
-        <span className="rounded-md px-2 py-1 italic">I</span>
-        <span className="rounded-md px-2 py-1 underline">U</span>
-        <span className="mx-2 h-4 w-px bg-black/10" />
-        <Icon d="M4 6h12M8 10h8M4 14h12" />
-        <span className="ms-auto flex items-center gap-1.5 rounded-full bg-[#f5f3f1] px-2.5 py-1 text-[12px]">
-          <LogoMark className="h-3 w-auto" />
-          Thaana
-        </span>
-      </div>
-      <div className="bg-[#f2f2f4] px-4 pt-6 sm:px-12">
+      <div className="bg-[#f5f3f1] px-4 pt-5 sm:px-12">
         <div
           dir="rtl"
           lang="dv"
-          className="mx-auto max-w-[36rem] rounded-t-md bg-white px-8 pt-8 pb-4 shadow-[0_0_0_0.5px_rgba(0,0,0,0.08),0_4px_16px_rgba(0,0,0,0.05)] sm:px-12"
+          className="mx-auto max-w-[36rem] bg-white px-8 pt-8 pb-4 shadow-[0_1px_3px_rgba(0,0,0,0.08),0_0_0_1px_rgba(0,0,0,0.04)] sm:px-12"
         >
+          <p
+            lang="ar"
+            className="mb-8 text-center font-[family-name:var(--font-arabic)] text-[20px] leading-[32px] text-[#1c1917]"
+          >
+            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+          </p>
           {children}
         </div>
       </div>
@@ -153,7 +238,7 @@ export function Notepad({ children }: { children: ReactNode }) {
             <Lights />
           </div>
           <div className="space-y-1 px-2 pb-4 text-[12px]">
-            <div className="rounded-lg bg-[#fdd65c]/70 px-3 py-2">
+            <div className="rounded-lg bg-[#e7e5e4] px-3 py-2">
               <p className="font-medium">Meeting notes</p>
               <p className="text-[#6e6e73]">Today</p>
             </div>
@@ -282,7 +367,7 @@ const windows: Record<Tab, (props: { children: ReactNode }) => ReactNode> = {
 
 export function Showcase() {
   const [checker] = useState(getChecker);
-  const [tab, setTab] = useState<Tab>("browser");
+  const [tab, setTab] = useState<Tab>("editor");
   const AppWindow = windows[tab];
   const index = tabs.findIndex((t) => t.id === tab);
 

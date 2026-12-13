@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { LogoMark } from "@/components/logo";
-import { buttonDark, buttonLight } from "@/components/pill";
+import { buttonDark } from "@/components/pill";
 import {
   Card,
   Container,
@@ -74,14 +74,9 @@ export default function Teams() {
         }
         text="Give everyone in your organisation the same dictionary and style guide, so every letter, report and post reads the same. Or add Dhivehi checking to your own product with the API."
         actions={
-          <>
-            <Link href={links.contact} className={buttonDark}>
-              Contact sales
-            </Link>
-            <Link href="/pricing" className={buttonLight}>
-              See pricing
-            </Link>
-          </>
+          <Link href={links.contact} className={buttonDark}>
+            Contact sales
+          </Link>
         }
       />
       <Container lines={false} className="px-1.5 pb-24 sm:px-8 md:pb-32">
@@ -126,7 +121,6 @@ export default function Teams() {
         <SectionTitle
           title="Write the same way across your team"
           text="Add a word or a rule once, and everyone on the team gets it in every app they use Liyanawa in."
-          more="/pricing"
         />
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Card
@@ -176,7 +170,6 @@ export default function Teams() {
         <SectionTitle
           title="Add Dhivehi checking to your product"
           text="Send text to the Liyanawa API and get back each mistake with its fixes. It checks Dhivehi and English, in the same text."
-          more="/pricing"
         />
         <div className="grid gap-3 md:grid-cols-2">
           <div className="overflow-hidden rounded-2xl bg-[#1c1917] text-[13px] leading-[20px] text-[#e7e5e4]">
@@ -234,9 +227,6 @@ export default function Teams() {
           <div className="mt-8 flex flex-wrap justify-center gap-2">
             <Link href={links.contact} className={buttonDark}>
               Contact sales
-            </Link>
-            <Link href="/pricing" className={buttonLight}>
-              See pricing
             </Link>
           </div>
         </div>

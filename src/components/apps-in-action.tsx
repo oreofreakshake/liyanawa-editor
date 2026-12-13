@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { AppIcon } from "@/components/surface-cards";
 import { Backdrop } from "@/components/visuals";
 import { appPages } from "@/content";
+import { appsLive } from "@/links";
 
 const before = "ސިޓީ ";
 const wrong = "ފޮނުވާށެވ";
@@ -120,13 +121,20 @@ export function AppsInAction() {
       <ul className="mt-3 flex flex-wrap gap-x-2 gap-y-1">
         {appPages.map((app) => (
           <li key={app.id}>
-            <Link
-              href={`/apps/${app.id}`}
-              className="app-link flex items-center gap-2.5 rounded-xl py-2 ps-2 pe-4 text-[15px] leading-[22px] tracking-[0.01em] text-[#59544f] transition-colors hover:bg-[#f5f3f1] hover:text-black"
-            >
-              <AppIcon icon={app.icon} logo={app.brand} small />
-              {app.name}
-            </Link>
+            {appsLive ? (
+              <Link
+                href={`/apps/${app.id}`}
+                className="app-link flex items-center gap-2.5 rounded-xl py-2 ps-2 pe-4 text-[15px] leading-[22px] tracking-[0.01em] text-[#59544f] transition-colors hover:bg-[#f5f3f1] hover:text-black"
+              >
+                <AppIcon icon={app.icon} logo={app.brand} small />
+                {app.name}
+              </Link>
+            ) : (
+              <span className="flex items-center gap-2.5 py-2 ps-2 pe-4 text-[15px] leading-[22px] tracking-[0.01em] text-[#59544f]">
+                <AppIcon icon={app.icon} logo={app.brand} small />
+                {app.name}
+              </span>
+            )}
           </li>
         ))}
       </ul>

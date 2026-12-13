@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/logo";
-import { links } from "@/links";
+import { appsLive, links } from "@/links";
 
 const groups: [string, [string, string][]][] = [
   [
@@ -13,7 +13,6 @@ const groups: [string, [string, string][]][] = [
       ["Translation", "/#tools"],
       ["Personal dictionary", "/docs/dictionary"],
       ["Enterprise and API", "/teams"],
-      ["Pricing", "/pricing"],
     ],
   ],
   [
@@ -30,7 +29,6 @@ const groups: [string, [string, string][]][] = [
   [
     "Get Liyanawa",
     [
-      ["All downloads", "/download"],
       ["Microsoft Word", "/apps/word"],
       ["Chrome", "/apps/chrome"],
       ["Edge", "/apps/edge"],
@@ -82,12 +80,16 @@ export function SiteFooter() {
               <ul className="mt-0.5">
                 {items.map(([label, href]) => (
                   <li key={label}>
-                    <Link
-                      href={href}
-                      className={`${link} hover:text-[#777169]`}
-                    >
-                      {label}
-                    </Link>
+                    {!appsLive && href.startsWith("/apps/") ? (
+                      <span className={`${link} text-[#a8a29e]`}>{label}</span>
+                    ) : (
+                      <Link
+                        href={href}
+                        className={`${link} hover:text-[#777169]`}
+                      >
+                        {label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

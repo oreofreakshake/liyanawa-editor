@@ -36,8 +36,8 @@ export default function Home() {
         text="Liyanawa checks your spelling and grammar in Dhivehi and English as you type, and shows you how to fix each mistake. It works in Word, in your browser and in every app on Windows and Mac."
         actions={
           <>
-            <Link href={links.signUp} className={buttonDark}>
-              Sign up
+            <Link href={links.waitlist} className={buttonDark}>
+              Join the waitlist
             </Link>
             <Link href={links.contact} className={buttonLight}>
               Contact sales
@@ -71,7 +71,6 @@ export default function Home() {
         <SectionTitle
           title="In the apps you already use"
           text="Install Liyanawa once for each app. Spelling is free in all of them."
-          more="/download"
         />
         <AppsInAction />
       </Section>
@@ -80,10 +79,12 @@ export default function Home() {
         <SectionTitle
           title="One checker, and a free editor"
           text="Install Liyanawa in the apps you already use, or write your documents in Liyanawa Editor, which has the checker built in."
-          more="/download"
         />
         <div className="grid gap-3 md:grid-cols-2">
-          <Link href="/download" className="row-span-3 grid grid-rows-subgrid">
+          <Link
+            href={links.waitlist}
+            className="row-span-3 grid grid-rows-subgrid"
+          >
             <Card
               title="Liyanawa"
               text="Checks Dhivehi and English in Word, your browser and every app on Windows and Mac."
@@ -147,12 +148,12 @@ export default function Home() {
             Start writing without mistakes
           </h2>
           <p className="mx-auto mt-4 max-w-[46ch] text-[15px] leading-[22px] text-[#777169]">
-            Download Liyanawa for the apps you use, or open the free editor in
-            your browser.
+            Join the waitlist for Liyanawa in the apps you use, or open the free
+            editor in your browser.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-2">
-            <Link href="/download" className={buttonDark}>
-              Download
+            <Link href={links.waitlist} className={buttonDark}>
+              Join the waitlist
             </Link>
             <Link href="/write" className={buttonLight}>
               Try the editor

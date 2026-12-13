@@ -8,8 +8,8 @@ export default function Install() {
     <>
       <h1>Install</h1>
       <p className="lead">
-        Install Liyanawa once for each place you write. Every download is on the{" "}
-        <Link href="/download">download page</Link>.
+        Install Liyanawa once for each place you write. The apps are not out
+        yet: <Link href="/waitlist">join the waitlist</Link> to hear first.
       </p>
 
       <h2>Microsoft Word</h2>

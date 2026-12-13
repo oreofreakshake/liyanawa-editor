@@ -120,7 +120,6 @@ export default async function AppPageView(props: Props) {
         <SectionTitle
           title="Liyanawa in your other apps"
           text="Install Liyanawa in the other apps you write in. Spelling is free in all of them."
-          more="/download"
         />
         <SurfaceCards items={others} />
       </Section>

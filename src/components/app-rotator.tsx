@@ -5,6 +5,7 @@ import { useState } from "react";
 import { BrandLogo, brandColors } from "@/components/brand-logos";
 import { buttonLight } from "@/components/pill";
 import { appPages } from "@/content";
+import { appsLive, links } from "@/links";
 
 const duration = 5000;
 
@@ -62,22 +63,28 @@ export function AppRotator() {
           })}
         </div>
         <div key={app.id} className="menu-fade" role="tabpanel">
-          <Link
-            href={`/apps/${app.id}`}
-            className="text-[15px] leading-[22px] tracking-[0.01em] hover:underline"
-          >
-            {app.name}
-          </Link>
+          {appsLive ? (
+            <Link
+              href={`/apps/${app.id}`}
+              className="text-[15px] leading-[22px] tracking-[0.01em] hover:underline"
+            >
+              {app.name}
+            </Link>
+          ) : (
+            <p className="text-[15px] leading-[22px] tracking-[0.01em]">
+              {app.name}
+            </p>
+          )}
           <p className="text-[15px] leading-[22px] tracking-[0.01em] text-[#777169]">
             {app.line}
           </p>
         </div>
       </div>
       <Link
-        href={`/apps/${app.id}`}
+        href={appsLive ? `/apps/${app.id}` : links.waitlist}
         className={`${buttonLight} self-start sm:self-auto`}
       >
-        Get started
+        {appsLive ? "Get started" : "Join the waitlist"}
       </Link>
     </div>
   );

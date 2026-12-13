@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { type Brand, BrandLogo, brandColors } from "@/components/brand-logos";
 import { LogoMark } from "@/components/logo";
-import { pillDark, pillLight } from "@/components/pill";
+import { pillDark } from "@/components/pill";
 import { Backdrop, type Tone } from "@/components/visuals";
 import { links } from "@/links";
 
@@ -87,10 +87,7 @@ const menus: Menu[] = [
   },
 ];
 
-const plain: Item[] = [
-  ["Download", "/download"],
-  ["Pricing", "/pricing"],
-];
+const plain: Item[] = [];
 
 const item =
   "relative inline-flex h-9 items-center rounded-full px-3 text-[15px]";
@@ -312,16 +309,31 @@ function Panel({ menu }: { menu: Menu }) {
 }
 
 function MobileMenu({ onClose }: { onClose: () => void }) {
+  const [open, setOpen] = useState<string[]>([]);
   return (
     <div className="site menu-in fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-black/5 bg-[#fdfcfc] px-5 pt-2 pb-10 md:hidden">
       {menus.map((menu) => (
-        <details key={menu.id} className="group border-b border-black/5">
-          <summary className="flex h-14 cursor-pointer list-none items-center justify-between text-[18px]">
+        <div key={menu.id} className="border-b border-black/5">
+          <button
+            type="button"
+            aria-expanded={open.includes(menu.id)}
+            aria-controls={`mobile-${menu.id}`}
+            onClick={() =>
+              setOpen((ids) =>
+                ids.includes(menu.id)
+                  ? ids.filter((id) => id !== menu.id)
+                  : [...ids, menu.id],
+              )
+            }
+            className="flex h-14 w-full cursor-pointer items-center justify-between text-[18px]"
+          >
             {menu.label}
             <svg
               viewBox="0 0 12 12"
               aria-hidden="true"
-              className="size-3 transition-transform group-open:rotate-180"
+              className={`size-3 transition-transform duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] ${
+                open.includes(menu.id) ? "rotate-180" : ""
+              }`}
             >
               <path
                 d="m3 4.5 3 3 3-3"
@@ -332,36 +344,48 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
                 strokeLinejoin="round"
               />
             </svg>
-          </summary>
-          <div className="space-y-2 pb-6">
-            <div className="grid grid-cols-2 gap-2">
-              {menu.tiles.map((tile) => (
-                <TileLink key={tile.label} tile={tile} tall={false} />
-              ))}
+          </button>
+          <div
+            id={`mobile-${menu.id}`}
+            inert={!open.includes(menu.id)}
+            className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none ${
+              open.includes(menu.id)
+                ? "grid-rows-[1fr] opacity-100"
+                : "grid-rows-[0fr] opacity-0"
+            }`}
+          >
+            <div className="min-h-0 overflow-hidden">
+              <div className="space-y-2 pb-6">
+                <div className="grid grid-cols-2 gap-2">
+                  {menu.tiles.map((tile) => (
+                    <TileLink key={tile.label} tile={tile} tall={false} />
+                  ))}
+                </div>
+                <ul>
+                  {[
+                    ...(menu.entries ?? []),
+                    ...(menu.footer ?? []).map(([label, href]) => ({
+                      label,
+                      href,
+                      glyph: null,
+                    })),
+                  ].map((entry) => (
+                    <li key={entry.label}>
+                      <Link
+                        href={entry.href}
+                        onClick={onClose}
+                        className="group flex h-11 items-center gap-3 text-[15px]"
+                      >
+                        {entry.glyph && <Icon glyph={entry.glyph} />}
+                        {entry.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-            <ul>
-              {[
-                ...(menu.entries ?? []),
-                ...(menu.footer ?? []).map(([label, href]) => ({
-                  label,
-                  href,
-                  glyph: null,
-                })),
-              ].map((entry) => (
-                <li key={entry.label}>
-                  <Link
-                    href={entry.href}
-                    onClick={onClose}
-                    className="group flex h-11 items-center gap-3 text-[15px]"
-                  >
-                    {entry.glyph && <Icon glyph={entry.glyph} />}
-                    {entry.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
-        </details>
+        </div>
       ))}
       {plain.map(([label, href]) => (
         <Link
@@ -373,12 +397,9 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
           {label}
         </Link>
       ))}
-      <div className="mt-8 grid grid-cols-2 gap-2">
-        <Link href={links.signIn} className={pillLight}>
-          Log in
-        </Link>
-        <Link href={links.signUp} className={pillDark}>
-          Sign up
+      <div className="mt-8 grid">
+        <Link href={links.waitlist} className={pillDark}>
+          Join the waitlist
         </Link>
       </div>
     </div>
@@ -548,11 +569,8 @@ export function SiteNav() {
             ))}
           </ul>
           <div className="ms-auto flex items-center gap-2">
-            <Link href={links.signIn} className={`${pillLight} max-sm:hidden`}>
-              Log in
-            </Link>
-            <Link href={links.signUp} className={pillDark}>
-              Sign up
+            <Link href={links.waitlist} className={`${pillDark} max-md:hidden`}>
+              Join the waitlist
             </Link>
             <MenuButton open={mobile} onClick={() => setMobile(!mobile)} />
           </div>
@@ -600,12 +618,10 @@ export function SiteNav() {
         <div className="mx-auto flex h-full max-w-[1244px] items-center px-3.5 sm:px-[52px]">
           <Logo />
           <div className="ms-auto flex items-center gap-2">
-            <Link href="/download" className={`${pillLight} max-sm:hidden`}>
-              Download
+            <Link href={links.waitlist} className={`${pillDark} max-md:hidden`}>
+              Join the waitlist
             </Link>
-            <Link href={links.signUp} className={pillDark}>
-              Sign up
-            </Link>
+            <MenuButton open={mobile} onClick={() => setMobile(!mobile)} />
           </div>
         </div>
       </div>

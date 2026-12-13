@@ -1,3 +1,5 @@
+export const appsLive = false;
+
 export const links = {
   wordAddIn: "#",
   chrome: "#",
@@ -6,8 +8,7 @@ export const links = {
   mac: "#",
   editorWindows: "#",
   editorMac: "#",
-  signIn: "#",
-  signUp: "#",
+  waitlist: "/waitlist",
   contact: "/contact",
   email: "hello@liyanawa.com",
   stoneOcean: "https://stoneocean.org",

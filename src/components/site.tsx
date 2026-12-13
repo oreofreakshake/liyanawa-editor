@@ -6,7 +6,7 @@ import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 
-export const display = "font-light tracking-[-0.02em]";
+export const display = "font-normal tracking-[-0.02em]";
 export const heading =
   "text-[28px] leading-[32px] font-light tracking-normal text-balance md:text-[32px] md:leading-[36px]";
 
